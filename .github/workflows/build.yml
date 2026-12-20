@@ -1,0 +1,21 @@
+name: Build Xeno Sentry
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          curl -fsSL -o sn_build.sh https://github.com/sprocket2cog/xeno-sentry/releases/download/files/sn_build.sh
+          bash sn_build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xeno-sentry-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          
